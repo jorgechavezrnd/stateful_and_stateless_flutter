@@ -10,6 +10,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   bool _showTimer = true;
+  Color _color = Colors.primaries.first;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,28 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: Column(
           children: [
-            if (_showTimer) const TimerView(),
+            if (_showTimer)
+              TimerView(
+                color: _color,
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemBuilder: (_, index) {
+                    final color = Colors.primaries[index];
+                    return GestureDetector(
+                      onTap: () {
+                        _color = color;
+                        setState(() {});
+                      },
+                      child: Container(
+                        color: color,
+                        height: 50,
+                      ),
+                    );
+                  },
+                  itemCount: Colors.primaries.length,
+                )
+              ),
           ],
         ),
       ),
@@ -32,7 +54,12 @@ class _HomePageState extends State<HomePage> {
 }
 
 class TimerView extends StatefulWidget {
-  const TimerView({super.key});
+  const TimerView({
+    super.key, 
+    required this.color,
+  });
+
+  final Color color;
 
   @override
   State<TimerView> createState() {
@@ -65,10 +92,24 @@ class TimerViewState extends State<TimerView> {
   }
 
   @override
+  void didUpdateWidget(covariant TimerView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.color != widget.color) {
+      print('🐶');
+      _time = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    print('timer build');
     return Text(
       '$_time',
-      style: const TextStyle(fontSize: 50),
+      style: TextStyle(
+        fontSize: 50,
+        color: widget.color,
+      ),
     );
   }
 }
