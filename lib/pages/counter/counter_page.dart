@@ -24,7 +24,6 @@ class CounterPageState extends State<CounterPage> {
 
   @override
   Widget build(BuildContext context) {
-    print('⚙️');
     return Scaffold(
       appBar: AppBar(),
       body: Center(
