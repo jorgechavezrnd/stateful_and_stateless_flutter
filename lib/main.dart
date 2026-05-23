@@ -15,7 +15,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.blue),
       ),
-      home: CounterPage(),
+      home: CounterPage(
+        initialValue: 100,
+      ),
     );
   }
 }
